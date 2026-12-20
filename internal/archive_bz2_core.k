@@ -1,4 +1,4 @@
-namespace core;
+namespace archive_bz2_core;
 
 import std;
 

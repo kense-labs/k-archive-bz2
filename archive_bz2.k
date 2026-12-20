@@ -1,7 +1,7 @@
 namespace archive_bz2;
 
 import std;
-import .internal.core;
+import .internal.archive_bz2_core;
 
 struct Bz2Out {
     level:         i64       = 0,
@@ -19,7 +19,7 @@ fn bz2_diagnostic(rc: i64) -> const u8[:] {
 
 fn expand_blocks(src: const u8[:], max_out: i64, out: Bz2Out&) -> i64 {
     out = Bz2Out { .. };
-    let lvl = core::check_bz2_header(src);
+    let lvl = archive_bz2_core::check_bz2_header(src);
     if lvl == -1 {
         return 1;
     }
