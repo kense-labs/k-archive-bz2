@@ -1,6 +1,6 @@
 # k-archive-bz2
 
-K0290 · 块排序压缩 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0290 · 块排序压缩 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 BZip2 流头 (BZh1..9)、块魔数 (0x314159265359) 校验与 RLE1 行程展开器，严格执行输出字节预算上限。
 
@@ -11,7 +11,7 @@ BZip2 流头 (BZh1..9)、块魔数 (0x314159265359) 校验与 RLE1 行程展开�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import archive_bz2;`：
 
 ```sh
-k add kense-labs/k-archive-bz2 --version "^0.1.0"
+k add kense-labs/k-archive-bz2 --version "^0.1.1"
 k lock
 k audit
 ```
