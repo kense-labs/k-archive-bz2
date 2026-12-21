@@ -2,7 +2,7 @@ namespace archive_bz2_core;
 
 import std;
 
-fn check_bz2_header(buf: const u8[:]) -> i64 {
+inline fn check_bz2_header(buf: const u8[:]) -> i64 {
     if buf.len < 10 {
         return -1;
     }

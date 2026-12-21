@@ -9,7 +9,7 @@ struct Bz2Out {
     data:          u8[..255] = "",
 }
 
-fn bz2_diagnostic(rc: i64) -> const u8[:] {
+inline fn bz2_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_stream_header"; }
     if rc == 2 { return "invalid_block_magic"; }
