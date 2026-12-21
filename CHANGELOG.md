@@ -2,6 +2,16 @@
 
 All notable changes to `k-archive-bz2` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `is_bz2(src)` stream header predicate.
+- `compress_blocks(data, level, out)` RLE1 block encoder with BZh1..9 stream header and block magic.
+- `expand_blocks_named(name, src, max_out, out)` safe-path wrapper rejecting traversal paths.
+
+### Performance
+- Replaced heap `u8[>..]` buffer in `expand_blocks()` with a fixed stack `u8[255]` buffer for zero-allocation decoding.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

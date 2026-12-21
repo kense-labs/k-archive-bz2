@@ -28,5 +28,12 @@ fn main() {
     let over255: u8[15] = [66, 90, 104, 57, 0x31, 0x41, 0x59, 0x26, 0x53, 0x59, 65, 65, 65, 65, 255];
     assert(archive_bz2::expand_blocks(over255, 300, out) == 3);
     assert(archive_bz2::bz2_diagnostic(4) == "truncated_rle_stream");
+    assert(archive_bz2::is_bz2(good) && !archive_bz2::is_bz2("nope"));
+    var enc: u8[>..] = [];
+    assert(archive_bz2::compress_blocks("AAAAAAABBC", 9, enc) == 0 && archive_bz2::is_bz2(enc));
+    assert(archive_bz2::expand_blocks(enc, 32, out) == 0 && out.data[..] == "AAAAAAABBC");
+    assert(archive_bz2::expand_blocks_named("dir/a.bz2", enc, 32, out) == 0 && out.bytes_written == 10);
+    assert(archive_bz2::expand_blocks_named("../a.bz2", enc, 32, out) == 5 && archive_bz2::bz2_diagnostic(5) == "unsafe_path");
+    assert(archive_bz2::compress_blocks("x", 0, enc) == 1);
     print("E2E OK");
 }

@@ -26,4 +26,9 @@ fn main() {
             }
         }
     }
+    var enc: u8[>..] = [];
+    let c_rc = archive_bz2::compress_blocks("AAAAAAABBC", 9, enc);
+    var rt_out = archive_bz2::Bz2Out { .. };
+    let d_rc = archive_bz2::expand_blocks(enc, 32, rt_out);
+    law(idx, true, c_rc == 0 && d_rc == 0, archive_bz2::is_bz2(enc) && rt_out.data[..] == "AAAAAAABBC");
 }

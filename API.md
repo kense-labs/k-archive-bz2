@@ -4,6 +4,9 @@
 
 ```text
 expand_blocks(input, options) -> Result
+expand_blocks_named(name, input, options) -> Result
+compress_blocks(data, level, out) -> Result
+is_bz2(input) -> bool
 bz2_diagnostic(error) -> Diagnostic
 ```
 
