@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `1306f678bed0749daaa93f96bc174ec573e5318b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `41c9b33a3dd246d1fdfa534aa28248833d0cb6ed`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为BZip2 流头 (BZh1..9)、块魔数 (0x314159265359) 校验与 RLE1 行程展开器，严格执行输出字节预算上限。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 10 个，为假的有 22 个。
+- [独立判据及枚举](model.k) 生成 33 个观察值，期望为真的有 11 个，为假的有 22 个。
 - 输入边界为覆盖合法/非法块级别 0..9、块魔数完整性、RLE1 重复计数展开与解压预算超限共 32 组样本。
-- 契约文件 SHA-256 为 `84e4511ac261e69d77ee417e92de646cb4a5a803e7c98e70e26bbd78824b2de7`。
+- 契约文件 SHA-256 为 `83b8f58424f32d9d65cfa7b15c2b38444ade9c7f251d5c06e179f9ff83b67d12`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
-VERDICT: PASS
 states: 65 generated, 33 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=32 Evaluate=32
+VERDICT: PASS
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if out_len + rep > max_out {` 改为 `if out_len + rep > max_out + 1024 {` 后，第 20 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if out_len + rep > cap {` 改为 `if out_len + rep > cap + 1024 {` 后，第 20 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
