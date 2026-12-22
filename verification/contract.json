@@ -2,7 +2,14 @@
   "scope": "BZip2 流头 (BZh1..9)、块魔数 (0x314159265359) 校验与 RLE1 行程展开器，严格执行输出字节预算上限。",
   "domain": "覆盖合法/非法块级别 0..9、块魔数完整性、RLE1 重复计数展开与解压预算超限共 32 组样本。",
   "mutant": [
-    "if out_len + rep > max_out {",
-    "if out_len + rep > max_out + 1024 {"
-  ]
+    "if out_len + rep > cap {",
+    "if out_len + rep > cap + 1024 {"
+  ],
+  "verifiedBounds": {
+    "full": 33,
+    "prefix": 32,
+    "previousFull": 32,
+    "previousSource": "1306f678bed0749daaa93f96bc174ec573e5318b",
+    "preservedRowsSha256": "8fc0a6cfe1b1587be70acc8936717ec6855704f9548a6801602da7419eaa76e3"
+  }
 }
